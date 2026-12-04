@@ -42,9 +42,10 @@ jobs:
           # cache key, so caching would only warn about unmatched inputs.
           enable-cache: false
       - name: Install Markdown diagram tooling
-        run: |
-          uv tool install nixie-cli==1.1.0
-          cargo install merman-cli --version 0.7.0 --locked
+        uses: leynos/shared-actions/.github/actions/install-nixie@0eabb6bc07148981de5da395e30cd78d83f5c7c2
+        with:
+          nixie-version: '1.1.0'
+          merman-version: '0.7.0'
       - name: Spelling
         run: make spelling
       - name: Mermaid diagrams
